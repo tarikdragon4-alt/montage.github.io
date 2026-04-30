@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الإبداع - مونتاج وتصميم</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+        }
+
+        .page { display: none; min-height: 100vh; color: white; padding-bottom: 100px; }
+        .page.active { display: block; }
+
+        .hero { text-align: center; padding: 40px 20px 20px; }
+        .logo-icon { font-size: 60px; margin-bottom: 10px; }
+        .hero h1 { font-size: 36px; background: linear-gradient(45deg, #f093fb, #f5576c, #fda085); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+        .hero .subtitle { font-size: 18px; color: #b8b8d0; }
+
+        .hero-image-container { width: 100%; max-width: 600px; margin: 25px auto; padding: 0 20px; }
+        .hero-image { width: 100%; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+
+        .gallery-title { text-align: center; font-size: 22px; margin: 30px 0 15px; color: #ddd; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 0 20px; }
+
+        .card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 18px; width: 160px; text-align: center; padding: 15px 10px; }
+        .card .card-image { width: 100%; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+        .card .icon { font-size: 35px; margin-bottom: 5px; }
+        .card h3 { font-size: 15px; color: #eee; }
+        .card p { font-size: 11px; color: #aaa; }
+
+        .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 30px 20px; }
+        .feature-item { background: rgba(255,255,255,0.06); border-radius: 30px; padding: 10px 22px; font-size: 14px; color: #ccc; display: flex; align-items: center; gap: 8px; }
+
+        .portfolio-title { text-align: center; font-size: 22px; margin: 20px 0 15px; color: #ddd; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 20px; max-width: 500px; margin: 0 auto 20px; }
+        .portfolio-item { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; }
+        .portfolio-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 12px; text-align: center; font-size: 13px; }
+
+        /* ====== الزر العائم ====== */
+        .floating-btn {
+            position: fixed; bottom: 30px; left: 30px; width: 65px; height: 65px;
+            background: #f5576c; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 35px;
+            color: white; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 9999; border: none; animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* صفحة الخدمات */
+        .services-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; gap: 25px; }
+        .service-btn { width: 280px; padding: 22px; border-radius: 20px; border: none; font-size: 20px; font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: inherit; }
+        .service-btn.montage { background: #667eea; }
+        .service-btn.design { background: #f5576c; }
+        .back-btn { margin-top: 20px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 12px 30px; border-radius: 50px; cursor: pointer; font-size: 15px; font-family: inherit; }
+
+        /* المحادثة */
+        .chat-container { max-width: 500px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; height: 75vh; }
+        .chat-header { background: rgba(255,255,255,0.08); border-radius: 16px 16px 0 0; padding: 15px; text-align: center; }
+        .chat-messages { flex: 1; background: rgba(0,0,0,0.3); padding: 20px 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .message { max-width: 80%; padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.5; word-wrap: break-word; }
+        .message.bot { align-self: flex-start; background: rgba(255,255,255,0.12); color: #eee; }
+        .message.user { align-self: flex-end; background: #667eea; color: white; }
+        .message .time { font-size: 10px; opacity: 0.7; margin-top: 4px; display: block; }
+        .chat-input-area { background: rgba(255,255,255,0.08); border-radius: 0 0 16px 16px; padding: 15px; display: flex; gap: 10px; }
+        .chat-input-area input { flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 25px; padding: 12px 18px; color: white; font-size: 14px; outline: none; font-family: inherit; }
+        .chat-input-area input::placeholder { color: #999; }
+        .chat-input-area button { width: 48px; height: 48px; border-radius: 50%; background: #667eea; border: none; color: white; font-size: 20px; cursor: pointer; }
+
+        @media (max-width: 400px) {
+            .hero h1 { font-size: 28px; }
+            .card { width: 140px; }
+            .service-btn { width: 240px; }
+            .floating-btn { width: 55px; height: 55px; font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الصفحة الرئيسية -->
+    <div class="page active" id="homePage">
+        <div class="hero">
+            <div class="logo-icon">🎬</div>
+            <h1>استوديو الإبداع</h1>
+            <p class="subtitle">مونتاج احترافي • تصميم إبداعي</p>
+        </div>
+
+        <div class="hero-image-container">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80" alt="استوديو" loading="lazy">
+        </div>
+
+        <h3 class="gallery-title">✨ خدماتنا ✨</h3>
+        <div class="gallery">
+            <div class="card"><img class="card-image" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=300&q=80" alt="مونتاج" loading="lazy"><div class="icon">🎥</div><h3>مونتاج فيديو</h3><p>تحرير احترافي</p></div>
+            <div class="card"><img class="card-image" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=300&q=80" alt="تصميم" loading="lazy"><div class="icon">🎨</div><h3>تصميم جرافيك</h3><p>شعارات وهويات</p></div>
+            <div class="card"><img class="card-image" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&q=80" alt="موشن" loading="lazy"><div class="icon">📱</div><h3>موشن جرافيك</h3><p>رسوم متحركة</p></div>
+            <div class="card"><img class="card-image" src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=300&q=80" alt="صوت" loading="lazy"><div class="icon">🎵</div><h3>هندسة صوتية</h3><p>موسيقى ومؤثرات</p></div>
+        </div>
+
+        <h3 class="portfolio-title">🖼️ من أعمالنا</h3>
+        <div class="portfolio-grid">
+            <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&q=80" alt="عمل" loading="lazy"><div class="portfolio-overlay">🎬 مونتاج سينمائي</div></div>
+            <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&q=80" alt="عمل" loading="lazy"><div class="portfolio-overlay">🎨 تصميم هوية</div></div>
+            <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80" alt="عمل" loading="lazy"><div class="portfolio-overlay">✂️ تحرير احترافي</div></div>
+            <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=400&q=80" alt="عمل" loading="lazy"><div class="portfolio-overlay">📱 موشن جرافيك</div></div>
+        </div>
+
+        <div class="features">
+            <div class="feature-item"><span>⚡</span> تسليم سريع</div>
+            <div class="feature-item"><span>⭐</span> جودة عالية</div>
+            <div class="feature-item"><span>💰</span> أسعار منافسة</div>
+            <div class="feature-item"><span>🔄</span> تعديلات مجانية</div>
+        </div>
+    </div>
+
+    <!-- صفحة اختيار الخدمة -->
+    <div class="page" id="servicesPage">
+        <div class="hero"><h1>✨ اختر الخدمة ✨</h1><p class="subtitle">ماذا تريد أن نصنع لك اليوم؟</p></div>
+        <div class="services-page">
+            <button class="service-btn montage" onclick="startChat('مونتاج')">🎬 طلب مونتاج</button>
+            <button class="service-btn design" onclick="startChat('تصميم')">🎨 طلب تصميم</button>
+            <button class="back-btn" onclick="goToPage('homePage')">⬅ العودة للرئيسية</button>
+        </div>
+    </div>
+
+    <!-- صفحة المحادثة -->
+    <div class="page" id="chatPage">
+        <div class="chat-container">
+            <div class="chat-header"><h3 id="chatTitle">💬 محادثة مباشرة</h3></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter')sendMessage()">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+            <br>
+            <button class="back-btn" onclick="goToPage('servicesPage')" style="display:block;margin:10px auto;">⬅ العودة</button>
+        </div>
+    </div>
+
+    <!-- الزر العائم -->
+    <button class="floating-btn" onclick="goToPage('servicesPage')">✨</button>
+
+    <script>
+        let currentService = '';
+        let conversationState = 'start';
+
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startChat(serviceType) {
+            currentService = serviceType;
+            conversationState = 'start';
+            document.getElementById('chatTitle').textContent = '💬 طلب ' + serviceType;
+            document.getElementById('chatMessages').innerHTML = '';
+            goToPage('chatPage');
+            setTimeout(() => {
+                addBotMessage('مرحباً بك! كيف يمكنني مساعدتك في طلب ' + serviceType + '؟ 😊');
+            }, 500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return;
+            addUserMessage(message);
+            input.value = '';
+            setTimeout(() => { processUserMessage(message); }, 1500);
+        }
+
+        function addUserMessage(text) {
+            const div = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+            div.innerHTML += '<div class="message user">' + text + '<span class="time">' + time + '</span></div>';
+            div.scrollTop = div.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const div = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+            div.innerHTML += '<div class="message bot">' + text + '<span class="time">' + time + '</span></div>';
+            div.scrollTop = div.scrollHeight;
+        }
+
+        function processUserMessage(message) {
+            if (conversationState === 'start') {
+                conversationState = 'askedDetails';
+                addBotMessage('حسناً! من فضلك أخبرني بالتفاصيل الكاملة لطلب ' + currentService + ' الذي تريده. 📋');
+            } else if (conversationState === 'askedDetails') {
+                conversationState = 'detailsReceived';
+                addBotMessage('شكراً جزيلاً! تم استلام تفاصيل طلبك ✅\n\nسيتم تجهيز طلبك وسأرسله لك فور الانتهاء منه. 🚀');
+                setTimeout(() => { conversationState = 'start'; }, 3000);
+            } else if (conversationState === 'detailsReceived') {
+                addBotMessage('طلبك قيد المعالجة. ستصلك النتيجة قريباً! 😊');
+                conversationState = 'start';
+            }
+        }
+
+        console.log('✅ جاهز');
+    </script>
+
+</body>
+  </html>
